@@ -362,6 +362,7 @@ Text2Mem    Mem0    Letta    ReMe    memU
 | 需要记忆透明 / 可审计 | **ReMe**（文件即记忆，人类可读） |
 | 7×24 主动式陪伴 Agent | **memU**（主动记忆，成本优化） |
 | 学习 / 设计记忆系统规范 | **Text2Mem**（12 原子操作，IR 契约） |
+| 本地优先 / 可审计的 Coding Agent 记忆 | **Tree Ring Memory**（Rust CLI/TUI，本地 SQLite/FTS，支持回忆、遗忘、审计与证据记录） |
 
 ### 组合策略
 
@@ -369,6 +370,24 @@ Text2Mem    Mem0    Letta    ReMe    memU
 - **Text2Mem 的操作规范** + **Mem0 的存储引擎** = 规范 + 性能
 - **Letta 的版本化** + **ReMe 的透明性** = 可审计 + 可回溯
 - **memU 的主动模式** + **Mem0 的检索能力** = 主动 + 精准
+- **Tree Ring Memory 的本地生命周期治理** + **向量/图检索层** = 显式写入、可审计、可遗忘
+
+---
+
+### 补充观察：Tree Ring Memory —— 本地优先的记忆生命周期层
+
+> **仓库**: [TerminallyLazy/Tree-Ring-Memory](https://github.com/TerminallyLazy/Tree-Ring-Memory) | ⭐ 4 | MIT License | Rust
+
+Tree Ring Memory 更偏**框架无关的本地记忆生命周期层**，不是托管式记忆服务，也不是单纯的向量数据库封装。它把 Agent 记忆拆成显式写入、证据记录、召回、遗忘、审计、维护和压缩等生命周期动作，适合需要在本地开发环境中保留长期项目经验、风险提示和可追溯决策的 Coding Agent 场景。
+
+几个值得关注的设计点：
+
+- **本地优先**：默认使用本地 `.tree-ring` 存储，SQLite/FTS 支持可检查的文本召回。
+- **生命周期治理**：记忆可以被 recall、redact、delete、audit 和 consolidate，而不是无限累积原始对话。
+- **Agent 友好**：提供 Rust CLI/TUI、Homebrew 安装路径，以及面向 DOX/Revolve/agent skills 的集成材料。
+- **隐私边界清晰**：持久记忆来自显式命令或有意的 Agent 动作，不依赖隐藏录屏或自动抓取完整对话记录。
+
+它目前更像是一个协议预览阶段的本地记忆基础设施，适合和检索层、Agent 平台或项目级规范结合使用。
 
 ---
 
@@ -381,6 +400,7 @@ Text2Mem    Mem0    Letta    ReMe    memU
 | Letta | [letta-ai/letta](https://github.com/letta-ai/letta) | [letta.com](https://docs.letta.com) |
 | ReMe | [agentscope-ai/ReMe](https://github.com/agentscope-ai/ReMe) | — |
 | memU | [NevaMind-AI/memU](https://github.com/NevaMind-AI/memU) | [memu.bot](https://memu.bot) |
+| Tree Ring Memory | [TerminallyLazy/Tree-Ring-Memory](https://github.com/TerminallyLazy/Tree-Ring-Memory) | [terminallylazy.github.io/Tree-Ring-Memory](https://terminallylazy.github.io/Tree-Ring-Memory/) |
 
 ---
 
